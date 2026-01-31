@@ -1,0 +1,15 @@
+# Railway部署配置文件
+# 不需要此文件，直接在Railway Dashboard配置
+# 但需要nixpacks.toml来安装Playwright依赖
+
+[phases.build]
+cmds = [
+    "pip install -r requirements.txt",
+    "playwright install chromium"
+]
+
+[phases.setup]
+nixPkgs = ["chromium", "nss", "nspr", "atk", "at-spi2-atk", "xorg.libxcomposite", "xorg.libxcursor", "xorg.libxdamage", "xorg.libxfixes", "xorg.libxi", "xorg.libxrandr", "xorg.libxrender", "xorg.libxtst", "xorg.libxscrnsaver", "pango", "cairo", "gdk-pixbuf", "glib", "gtk3", "dbus", "fontconfig", "freetype", "libjpeg", "libpng", "openssl", "zlib"]
+
+[start]
+cmd = "python scripts/run_bot.py"

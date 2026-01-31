@@ -32,6 +32,7 @@
 - 🤖 **Fully Automated** - Complete workflow with a single command
 - 🎯 **Format Adaptive** - Automatically detects and processes multiple formats (PDF, EPUB, MOBI, etc.)
 - 📊 **Visual Progress** - Real-time display of download and conversion progress
+- 💬 **Telegram Bot** - Search books by keyword, interactive selection, one-click download & upload to NotebookLM
 
 ## 🎯 Use as Claude Skill (Recommended)
 
@@ -183,7 +184,11 @@ zlibrary-to-notebooklm/
 ├── scripts/              # Executable scripts (official standard)
 │   ├── login.py         # Login script
 │   ├── upload.py        # Download + Upload script
-│   └── convert_epub.py  # EPUB conversion tool
+│   ├── convert_epub.py  # EPUB conversion tool
+│   ├── search.py        # Z-Library search by keyword
+│   ├── tg_bot.py        # Telegram Bot implementation
+│   ├── config.py        # Configuration management
+│   └── run_bot.py       # Bot launcher
 ├── docs/                 # Documentation
 │   ├── WORKFLOW.md      # Workflow details
 │   └── TROUBLESHOOTING.md # Troubleshooting guide

@@ -8,3 +8,7 @@ lxml>=4.9.0  # Faster XML/HTML parser for BeautifulSoup
 # pytest>=7.0.0
 # black>=23.0.0
 # flake8>=6.0.0
+
+# Telegram Bot dependencies
+python-telegram-bot>=20.0
+python-dotenv>=1.0.0

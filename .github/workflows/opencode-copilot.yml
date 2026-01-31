@@ -1,0 +1,62 @@
+name: OpenCode Copilot
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+
+jobs:
+  opencode-review:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup OpenCode
+        run: |
+          # 安装 OpenCode CLI
+          npm install -g @opencode/cli
+
+      - name: Code Review with OpenCode
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # 获取PR中的文件变更
+          git diff origin/${{ github.base_ref }}..HEAD > changes.diff
+          
+          # 使用OpenCode分析代码
+          opencode analyze --diff changes.diff --format json > review.json
+          
+          # 发布评论
+          gh pr comment ${{ github.event.pull_request.number }} --body-file review.json
+
+  opencode-issue-helper:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'issues' || github.event_name == 'issue_comment'
+    steps:
+      - name: Setup OpenCode
+        run: |
+          npm install -g @opencode/cli
+
+      - name: Process Issue with OpenCode
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # 分析问题内容
+          echo "${{ github.event.issue.title }}\n${{ github.event.issue.body }}" > issue.txt
+          
+          # OpenCode生成回复建议
+          opencode suggest --input issue.txt --type issue > suggestion.md
+          
+          # 如果用户请求帮助，自动回复
+          if grep -q "help\|question\|bug" issue.txt; then
+            gh issue comment ${{ github.event.issue.number }} --body-file suggestion.md
+          fi

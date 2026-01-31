@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  zlibrary-bot:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: zlibrary-bot
+    restart: unless-stopped
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - ALLOWED_USER_IDS=${ALLOWED_USER_IDS:-}
+    volumes:
+      - ./data:/root/.zlibrary
+      - ./logs:/app/logs
+      - ./.env:/app/.env
+    stdin_open: true
+    tty: true

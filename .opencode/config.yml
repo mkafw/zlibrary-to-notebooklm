@@ -1,0 +1,121 @@
+# OpenCode Configuration for GitHub Copilot
+# 放在项目根目录: .opencode/config.yml
+
+# OpenCode API配置
+api:
+  # 从环境变量读取API密钥
+  key: ${OPENCODE_API_KEY}
+  endpoint: https://api.opencode.ai/v1
+
+# GitHub集成配置
+github:
+  # 自动代码审查
+  auto_review:
+    enabled: true
+    # 审查触发条件
+    triggers:
+      - pull_request_opened
+      - pull_request_synchronize
+    # 审查规则
+    rules:
+      - code_quality       # 代码质量
+      - security           # 安全性检查
+      - performance        # 性能优化建议
+      - best_practices     # 最佳实践
+      - documentation      # 文档完整性
+  
+  # Issue自动回复
+  auto_reply:
+    enabled: true
+    # 回复触发关键词
+    keywords:
+      - "help"
+      - "question"
+      - "how to"
+      - "bug"
+      - "error"
+    # 不回复的情况
+    ignore_labels:
+      - "wontfix"
+      - "duplicate"
+
+# 代码审查配置
+review:
+  # 审查级别
+  level: detailed  # brief | standard | detailed
+  
+  # 审查内容
+  checks:
+    syntax: true           # 语法检查
+    logic: true            # 逻辑检查
+    style: true            # 代码风格
+    tests: true            # 测试覆盖
+    docs: true             # 文档检查
+  
+  # 忽略的文件
+  ignore:
+    - "*.min.js"
+    - "*.min.css"
+    - "vendor/**"
+    - "node_modules/**"
+    - "__pycache__/**"
+    - "*.pyc"
+
+# PR描述生成
+pr_description:
+  enabled: true
+  template: |
+    ## 变更摘要
+    {{summary}}
+    
+    ## 主要改动
+    {{changes}}
+    
+    ## 影响范围
+    {{impact}}
+    
+    ## 测试建议
+    {{test_suggestions}}
+
+# 命令配置
+# 在PR评论中输入这些命令触发OpenCode
+commands:
+  "/review":              # 手动触发代码审查
+    action: code_review
+    
+  "/fix":                # 自动修复代码
+    action: auto_fix
+    
+  "/explain":            # 解释代码
+    action: explain
+    
+  "/test":               # 生成测试建议
+    action: suggest_tests
+    
+  "/docs":               # 检查文档
+    action: check_docs
+
+# 通知配置
+notifications:
+  # 审查完成通知
+  on_review_complete:
+    - comment_on_pr
+    
+  # 发现问题通知
+  on_issue_found:
+    - comment_on_pr
+    - label_pr: "needs-review"
+
+# 语言特定配置
+languages:
+  python:
+    linter: flake8
+    formatter: black
+    
+  javascript:
+    linter: eslint
+    formatter: prettier
+    
+  typescript:
+    linter: eslint
+    formatter: prettier
