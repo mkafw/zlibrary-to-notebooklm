@@ -38,6 +38,8 @@ env/
 
 # User-specific files
 # Protect sensitive data
+.env
+.env.local
 *.json
 !package.json
 !.python-version
